@@ -418,7 +418,7 @@ input{
   <div class="photoSlide" id="photoA"><img></div>
   <div class="photoSlide" id="photoB"><img></div>
  </div>
- <button id="photoNext" onclick="showPage('dreamPage')">Next ♡</button>
+ <button id="photoNext" onclick="startDreams()">Next ♡</button>
 </section>
 
 <!-- PAGE 3 -->
@@ -426,7 +426,7 @@ input{
  <h2>Our Little Dreams ♡</h2>
  <div class="dreamCount" id="dreamCount">1 Dream</div>
  <div class="videoBox">
-  <video id="dreamVideo" muted playsinline preload="auto"></video>
+  <video id="dreamVideo" muted playsinline webkit-playsinline preload="auto"></video>
  </div>
  <div class="dreamCaption" id="dreamCaption"></div>
  <button onclick="nextDream()">Next Dream ♡</button>
@@ -556,7 +556,7 @@ function playPhoto(){
  img.src=photos[photoIndex];
 }
 
-/* PAGE 3 VIDEOS */
+/* PAGE 3 VIDEOS - FIXED */
 
 const videos=[
  '1.mp4','2.mp4','3.mp4',
@@ -575,10 +575,19 @@ const captions=[
 let dreamIndex=0;
 let dreamTimer=null;
 let dreamBusy=false;
+let dreamStarted=false;
+
+function startDreams(){
+ dreamIndex=0;
+ showPage('dreamPage');
+ loadDream();
+}
 
 function loadDream(){
  clearTimeout(dreamTimer);
+ dreamTimer=null;
  dreamBusy=false;
+ dreamStarted=false;
 
  if(dreamIndex>=videos.length){
   startDiary();
@@ -586,26 +595,83 @@ function loadDream(){
  }
 
  const video=$('dreamVideo');
+
  video.pause();
  video.onended=null;
- video.src=videos[dreamIndex];
+ video.onerror=null;
+ video.oncanplay=null;
+ video.onplaying=null;
+
+ video.removeAttribute('src');
  video.load();
+
+ video.muted=true;
+ video.playsInline=true;
+ video.preload='auto';
 
  $('dreamCount').textContent=(dreamIndex+1)+' Dream';
  $('dreamCaption').textContent=captions[dreamIndex];
 
- video.onended=()=>nextDream();
+ video.onplaying=()=>{
+  if(dreamStarted || dreamBusy)return;
 
- video.play().catch(()=>{});
+  dreamStarted=true;
 
- dreamTimer=setTimeout(nextDream,15000);
+  clearTimeout(dreamTimer);
+
+  dreamTimer=setTimeout(()=>{
+   nextDream();
+  },15000);
+ };
+
+ video.onended=()=>{
+  nextDream();
+ };
+
+ video.onerror=()=>{
+  clearTimeout(dreamTimer);
+  $('dreamCaption').textContent=
+   captions[dreamIndex]+' (Video load failed)';
+ };
+
+ video.oncanplay=()=>{
+  if(dreamStarted || dreamBusy)return;
+
+  const playPromise=video.play();
+
+  if(playPromise!==undefined){
+   playPromise.catch(()=>{
+    $('dreamCaption').textContent=
+     captions[dreamIndex]+' — Tap Next Dream to continue.';
+   });
+  }
+ };
+
+ video.src=videos[dreamIndex];
+ video.load();
+
+ // কিছু ফোনে canplay event দেরিতে আসতে পারে
+ if(video.readyState>=3){
+  video.oncanplay();
+ }
 }
 
 function nextDream(){
  if(dreamBusy)return;
+
  dreamBusy=true;
  clearTimeout(dreamTimer);
- $('dreamVideo').pause();
+ dreamTimer=null;
+
+ const video=$('dreamVideo');
+
+ video.onplaying=null;
+ video.oncanplay=null;
+ video.onended=null;
+ video.onerror=null;
+
+ video.pause();
+
  dreamIndex++;
 
  if(dreamIndex>=videos.length){
@@ -745,14 +811,15 @@ function startPetals(){
  if(petalsStarted)return;
  petalsStarted=true;
 
- const flowers=['🌸','🌷','💗','🌺','✨'];
-
  setInterval(()=>{
   const petal=document.createElement('div');
   petal.className='petal';
+  const flowers=['🌸','🌷','💗','🌺','✨'];
+
   petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
   petal.style.left=Math.random()*100+'%';
   petal.style.animationDuration=(5+Math.random()*5)+'s';
+
   document.body.appendChild(petal);
 
   setTimeout(()=>petal.remove(),11000);
