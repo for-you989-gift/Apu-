@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanha's Little World ♡</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#75445f;
+ overflow:hidden;
+ background:linear-gradient(135deg,#ffe0ed,#f8c9e5,#eadcff);
+}
+
+.page{
+ display:none;
+ width:100%;
+ height:100dvh;
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
+}
+
+.page.active{display:flex}
+
+h1{font-size:29px}
+h2{font-size:24px}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:12px 28px;
+ background:linear-gradient(135deg,#ed83b4,#c78ce8);
+ color:white;
+ font-size:16px;
+ font-family:Georgia,serif;
+ box-shadow:0 5px 15px #b76b9b55;
+ cursor:pointer;
+ margin:10px;
+}
+
+button:active{transform:scale(.96)}
+
+.small{
+ font-size:14px;
+ opacity:.8;
+}
+
+.heart{
+ font-size:90px;
+ animation:heartbeat 1.3s infinite;
+ cursor:pointer;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.18)}
+}
+
+.arrow{
+ font-size:32px;
+ animation:down 1s infinite;
+}
+
+@keyframes down{
+ 50%{transform:translateY(12px)}
+}
+
+input{
+ padding:13px;
+ border:1px solid #e7a4c7;
+ border-radius:20px;
+ text-align:center;
+ font-size:18px;
+ width:190px;
+ outline:none;
+ background:#fff9fd;
+ color:#75445f;
+}
+
+/* PAGE 2 PHOTOS */
+
+#photoPage{
+ padding:0;
+ background:#211523;
+ color:white;
+}
+
+.photoTitle{
+ position:absolute;
+ top:18px;
+ z-index:5;
+ color:white;
+ text-shadow:0 2px 12px black;
+}
+
+.photoViewport{
+ position:relative;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+}
+
+.photoSlide{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transform:translateY(110%);
+ opacity:0;
+}
+
+.photoSlide img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.photoSlide.show{
+ animation:photoUp 5s linear forwards;
+}
+
+@keyframes photoUp{
+ 0%{transform:translateY(110%);opacity:0}
+ 10%{opacity:1}
+ 85%{opacity:1}
+ 100%{transform:translateY(-110%);opacity:0}
+}
+
+#photoNext{
+ position:absolute;
+ bottom:22px;
+ z-index:10;
+ display:none;
+}
+
+/* PAGE 3 VIDEOS */
+
+.videoBox{
+ width:min(92vw,600px);
+ height:65vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#fff8fc;
+ border:5px solid white;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 8px 30px #9e5b8c55;
+}
+
+.videoBox video{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:#201723;
+}
+
+.dreamCaption{
+ max-width:500px;
+ min-height:65px;
+ line-height:1.8;
+ font-size:16px;
+ margin:12px;
+}
+
+.dreamCount{
+ font-size:14px;
+ opacity:.7;
+}
+
+/* PAGE 4 DIARY */
+
+#diaryPage{
+ background:linear-gradient(135deg,#f9d8e8,#e9d8f7);
+}
+
+.book{
+ position:relative;
+ width:min(88vw,390px);
+ height:min(65vh,530px);
+ min-height:390px;
+ perspective:1600px;
+}
+
+.bookBase{
+ position:absolute;
+ inset:0;
+ border-radius:8px 18px 18px 8px;
+ background:linear-gradient(90deg,#78455e,#b97891 8%,#f9e6d8 10%,#fff5e9 100%);
+ box-shadow:0 15px 35px #75445f55;
+}
+
+.paper{
+ position:absolute;
+ inset:7px 8px 7px 16px;
+ border-radius:3px 12px 12px 3px;
+ background:
+ repeating-linear-gradient(
+ to bottom,
+ transparent 0,
+ transparent 31px,
+ #e8d6df 32px
+ ),
+ #fffaf2;
+ box-shadow:inset 5px 0 12px #b58c9a22;
+ padding:28px 22px;
+ text-align:left;
+ overflow:hidden;
+ transform-origin:left center;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+ z-index:3;
+}
+
+.paper h3{
+ text-align:center;
+ color:#bd7198;
+ font-size:22px;
+ margin:15px 0 25px;
+}
+
+.paper p{
+ font-size:16px;
+ line-height:2;
+ color:#765568;
+ white-space:pre-wrap;
+}
+
+.paper:after{
+ content:"♡";
+ position:absolute;
+ bottom:15px;
+ right:22px;
+ font-size:25px;
+ color:#d995b4;
+}
+
+.paper.flipping{
+ animation:realFlip 1.35s ease-in-out forwards;
+}
+
+@keyframes realFlip{
+ 0%{transform:rotateY(0deg)}
+ 40%{box-shadow:0 10px 25px #75445f55}
+ 100%{transform:rotateY(-180deg)}
+}
+
+.underPaper{
+ position:absolute;
+ inset:7px 8px 7px 16px;
+ border-radius:3px 12px 12px 3px;
+ background:
+ repeating-linear-gradient(
+ to bottom,
+ transparent 0,
+ transparent 31px,
+ #e8d6df 32px
+ ),
+ #fffaf2;
+ z-index:2;
+ padding:28px 22px;
+ text-align:left;
+ box-shadow:inset 5px 0 12px #b58c9a22;
+}
+
+.bookCover{
+ position:absolute;
+ inset:0;
+ z-index:8;
+ transform-origin:left center;
+ transform-style:preserve-3d;
+ transition:transform 1.4s ease;
+ border-radius:5px 18px 18px 5px;
+ background:linear-gradient(135deg,#a95c83,#e9a9c9,#b879a7);
+ box-shadow:0 12px 30px #75445f66;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ color:white;
+ backface-visibility:hidden;
+}
+
+.bookCover.open{
+ transform:rotateY(-155deg);
+}
+
+.coverText{
+ border:2px solid #ffe4ef;
+ padding:30px 18px;
+ margin:15px;
+ width:80%;
+ border-radius:8px;
+}
+
+.coverText h2{font-size:24px}
+.coverText p{font-size:14px}
+
+#diaryContinue{display:none}
+
+/* PAGE 5 SCRAPBOOK */
+
+.scrapFrame{
+ width:min(84vw,350px);
+ height:min(58vh,440px);
+ background:white;
+ padding:12px;
+ border-radius:12px;
+ box-shadow:0 12px 30px #75445f55;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.scrapFrame img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.scrapCaption{
+ margin:18px;
+ font-size:18px;
+}
+
+/* PAGE 6 */
+
+.finalTitle{
+ font-size:32px;
+ color:#a84e83;
+ text-shadow:0 3px 15px white;
+}
+
+.finalText{
+ font-size:18px;
+ line-height:1.8;
+}
+
+.petal{
+ position:absolute;
+ top:-30px;
+ font-size:22px;
+ animation:fall linear infinite;
+ pointer-events:none;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(600deg)}
+}
+
+.butterfly{
+ position:absolute;
+ font-size:28px;
+ animation:fly 5s ease-in-out infinite alternate;
+}
+
+@keyframes fly{
+ to{transform:translate(40px,-30px) rotate(15deg)}
+}
+
+@media(max-height:650px){
+ .book{height:60vh;min-height:330px}
+ .paper{padding:18px}
+ .paper p{font-size:14px;line-height:1.7}
+ .videoBox{height:55vh}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+ <source src="1.music">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="page active" id="lockPage">
+ <div class="heart">💗</div>
+ <h1>Tanha's Little World ♡</h1>
+ <p>Enter Your Birthday Date</p>
+ <input id="password" type="password" placeholder="••••">
+ <br>
+ <button onclick="unlock()">Open My Little World ♡</button>
+ <p id="error" class="small"></p>
+ <div class="arrow">↓</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="photoPage">
+ <h2 class="photoTitle">Little Memories ♡</h2>
+ <div class="photoViewport">
+  <div class="photoSlide" id="photoA"><img></div>
+  <div class="photoSlide" id="photoB"><img></div>
+ </div>
+ <button id="photoNext" onclick="showPage('dreamPage')">Next ♡</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="dreamPage">
+ <h2>Our Little Dreams ♡</h2>
+ <div class="dreamCount" id="dreamCount">1 Dream</div>
+ <div class="videoBox">
+  <video id="dreamVideo" muted playsinline preload="auto"></video>
+ </div>
+ <div class="dreamCaption" id="dreamCaption"></div>
+ <button onclick="nextDream()">Next Dream ♡</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="diaryPage">
+ <h2>A Little Diary ♡</h2>
+
+ <div class="book">
+  <div class="bookBase"></div>
+  <div class="underPaper" id="underPaper"></div>
+  <div class="paper" id="diaryPaper">
+   <h3 id="diaryHeading"></h3>
+   <p id="diaryText"></p>
+  </div>
+
+  <div class="bookCover" id="bookCover">
+   <div class="coverText">
+    <div style="font-size:38px">🌸</div>
+    <h2>Little Memories</h2>
+    <p>A little book for Tanha ♡</p>
+    <div style="font-size:30px">♡</div>
+   </div>
+  </div>
+ </div>
+
+ <p class="small" id="diaryStatus">Opening a little story...</p>
+ <button id="diaryContinue" onclick="showPage('scrapPage')">Continue ♡</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="scrapPage">
+ <h2>Little Scrapbook ♡</h2>
+ <div class="scrapFrame">
+  <img id="scrapImage" src="1.abi" alt="Memory">
+ </div>
+ <div class="scrapCaption" id="scrapCaption">
+  A little memory, kept with care ♡
+ </div>
+ <button onclick="nextScrap()">Next ♡</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="finalPage">
+ <div class="butterfly" style="top:15%;left:12%">🦋</div>
+ <div class="butterfly" style="top:65%;right:12%;animation-delay:1s">🦋</div>
+ <div style="font-size:60px">🌸</div>
+ <h1 class="finalTitle">FOR YOU, TANHA ♡</h1>
+ <p class="finalText">
+  A little world,<br>
+  made with love,<br>
+  just for you.
+ </p>
+ <div style="font-size:55px">💗</div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+}
+
+/* PAGE 1 */
+
+function unlock(){
+ if($('password').value !== '2009'){
+  $('error').textContent='Try again ♡';
+  return;
+ }
+
+ $('music').play().catch(()=>{});
+ showPage('photoPage');
+ startPhotos();
+}
+
+/* PAGE 2 PHOTOS */
+
+const photos=[
+ '1.pici','2.pici','3.pici',
+ '4.pici','5.pici','6.pici'
+];
+
+let photoIndex=0;
+let photoTimer=null;
+let photoCurrent='A';
+
+function startPhotos(){
+ photoIndex=0;
+ $('photoNext').style.display='none';
+ $('photoA').className='photoSlide';
+ $('photoB').className='photoSlide';
+ photoCurrent='A';
+ playPhoto();
+}
+
+function playPhoto(){
+ if(photoIndex>=photos.length){
+  $('photoNext').style.display='block';
+  return;
+ }
+
+ const current=$(photoCurrent==='A'?'photoA':'photoB');
+ const next=$(photoCurrent==='A'?'photoB':'photoA');
+
+ next.className='photoSlide';
+ next.querySelector('img').src=photos[photoIndex];
+ next.querySelector('img').onload=()=>{
+  current.className='photoSlide';
+  next.className='photoSlide show';
+  photoIndex++;
+  photoCurrent=photoCurrent==='A'?'B':'A';
+  photoTimer=setTimeout(playPhoto,5000);
+ };
+
+ next.querySelector('img').onerror=()=>{
+  photoIndex++;
+  photoTimer=setTimeout(playPhoto,1000);
+ };
+}
+
+/* PAGE 3 VIDEOS */
+
+const videos=[
+ '1.vd','2.vd','3.vd',
+ '4.vd','5.vd','6.vd'
+];
+
+const captions=[
+ 'ইচ্ছে ছিল প্রতিদিন বিকেলে তোমাকে নিয়ে ঘুরতে বের হবো।',
+ 'একসাথে কত সুন্দর সুন্দর জায়গা ঘুরে দেখার স্বপ্ন ছিল।',
+ 'ছোট ছোট অভিমান শেষে আবার একসাথে হাসার ইচ্ছে ছিল।',
+ 'কোনো এক সন্ধ্যায় পাশাপাশি বসে আকাশ দেখার স্বপ্ন ছিল।',
+ 'তোমার সাথে কাটানো প্রতিটি মুহূর্ত স্মৃতি করে রাখার ইচ্ছে ছিল।',
+ 'হয়তো সব স্বপ্ন পূরণ হয় না, তবুও কিছু স্বপ্ন খুব সুন্দর থাকে।'
+];
+
+let dreamIndex=0;
+let dreamTimer=null;
+let dreamBusy=false;
+
+function loadDream(){
+ clearTimeout(dreamTimer);
+ dreamBusy=false;
+
+ if(dreamIndex>=videos.length){
+  startDiary();
+  return;
+ }
+
+ const video=$('dreamVideo');
+ video.pause();
+ video.onended=null;
+ video.src=videos[dreamIndex];
+ video.load();
+
+ $('dreamCount').textContent=(dreamIndex+1)+' Dream';
+ $('dreamCaption').textContent=captions[dreamIndex];
+
+ video.onended=()=>nextDream();
+
+ video.play().catch(()=>{});
+
+ dreamTimer=setTimeout(nextDream,15000);
+}
+
+function nextDream(){
+ if(dreamBusy)return;
+ dreamBusy=true;
+ clearTimeout(dreamTimer);
+ $('dreamVideo').pause();
+ dreamIndex++;
+
+ if(dreamIndex>=videos.length){
+  startDiary();
+ }else{
+  loadDream();
+ }
+}
+
+/* PAGE 4 DIARY */
+
+const diary=[
+ {
+  title:'A Small Beginning',
+  text:'কিছু গল্প খুব নীরবে শুরু হয়। কোনো আয়োজন থাকে না, কোনো বড় কথাও থাকে না। তবুও ছোট্ট কিছু মুহূর্ত একসময় মনে জায়গা করে নেয়। ♡'
+ },
+ {
+  title:'Little Things',
+  text:'ছোট ছোট কিছু স্মৃতি কখনো কখনো অনেক বড় হয়ে থাকে। একটি হাসি, একটি কথা, কিংবা হঠাৎ মনে পড়ে যাওয়া কোনো বিকেল। 🌸'
+ },
+ {
+  title:'A Quiet Page',
+  text:'সব কথা মুখে বলা যায় না। কিছু কথা থেকে যায় মনের পাতায়, কিছু অনুভূতি থেকে যায় নীরবতার ভেতর। ✨'
+ },
+ {
+  title:'Beautiful Moments',
+  text:'জীবনের সুন্দর মুহূর্তগুলো সবসময় নিখুঁত হয় না। কখনো হাসি, কখনো অভিমান—সব মিলিয়েই স্মৃতিরা সুন্দর হয়। 🦋'
+ },
+ {
+  title:'A Wish',
+  text:'তোমার প্রতিটি দিন সুন্দর হোক। নতুন নতুন স্বপ্ন, শান্তি আর আনন্দে ভরে উঠুক তোমার ছোট্ট পৃথিবী। 💗'
+ },
+ {
+  title:'For You',
+  text:'এই ছোট্ট ডায়েরির প্রতিটি পাতা তোমার জন্য। হয়তো খুব সাধারণ কিছু কথা, তবুও যত্ন করে সাজানো একটি ছোট্ট উপহার। ♡'
+ }
+];
+
+let diaryIndex=0;
+let typingTimer=null;
+
+function startDiary(){
+ showPage('diaryPage');
+ diaryIndex=0;
+ $('diaryContinue').style.display='none';
+ $('bookCover').classList.remove('open');
+ $('diaryPaper').classList.remove('flipping');
+ $('diaryStatus').textContent='Opening a little story...';
+
+ setTimeout(()=>{
+  $('bookCover').classList.add('open');
+  setTimeout(()=>{
+   showDiaryPage();
+  },1100);
+ },400);
+}
+
+function showDiaryPage(){
+ const item=diary[diaryIndex];
+ $('diaryHeading').textContent=item.title;
+ $('diaryText').textContent='';
+ $('diaryStatus').textContent='Page '+(diaryIndex+1)+' of 6';
+
+ let i=0;
+ clearInterval(typingTimer);
+
+ typingTimer=setInterval(()=>{
+  $('diaryText').textContent+=item.text.charAt(i);
+  i++;
+
+  if(i>=item.text.length){
+   clearInterval(typingTimer);
+   setTimeout(flipDiaryPage,1800);
+  }
+ },55);
+}
+
+function flipDiaryPage(){
+ if(diaryIndex>=diary.length-1){
+  $('diaryStatus').textContent='The End ♡';
+  $('diaryContinue').style.display='inline-block';
+  return;
+ }
+
+ const paper=$('diaryPaper');
+ paper.classList.add('flipping');
+
+ setTimeout(()=>{
+  diaryIndex++;
+
+  paper.classList.remove('flipping');
+  paper.style.transition='none';
+  paper.style.transform='rotateY(0deg)';
+
+  $('diaryHeading').textContent='';
+  $('diaryText').textContent='';
+
+  void paper.offsetWidth;
+  paper.style.transition='';
+  showDiaryPage();
+ },1400);
+}
+
+/* PAGE 5 SCRAPBOOK */
+
+const scrap=[
+ {
+  src:'1.abi',
+  caption:'A little memory, kept with care ♡'
+ },
+ {
+  src:'2.tanu',
+  caption:'Some moments stay special 🌸'
+ }
+];
+
+let scrapIndex=0;
+
+function nextScrap(){
+ scrapIndex++;
+
+ if(scrapIndex>=scrap.length){
+  showPage('finalPage');
+  startPetals();
+  return;
+ }
+
+ $('scrapImage').src=scrap[scrapIndex].src;
+ $('scrapCaption').textContent=scrap[scrapIndex].caption;
+}
+
+/* PAGE 6 FLOWERS */
+
+let petalsStarted=false;
+
+function startPetals(){
+ if(petalsStarted)return;
+ petalsStarted=true;
+
+ const flowers=['🌸','🌷','💗','🌺','✨'];
+
+ setInterval(()=>{
+  const petal=document.createElement('div');
+  petal.className='petal';
+  petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  petal.style.left=Math.random()*100+'%';
+  petal.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(petal);
+
+  setTimeout(()=>petal.remove(),11000);
+ },450);
+}
+</script>
+
+</body>
+  </html>
