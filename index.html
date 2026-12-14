@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -50,10 +51,7 @@ button{
 
 button:active{transform:scale(.96)}
 
-.small{
- font-size:14px;
- opacity:.8;
-}
+.small{font-size:14px;opacity:.8}
 
 .heart{
  font-size:90px;
@@ -90,20 +88,22 @@ input{
 
 #photoPage{
  padding:0;
- background:#211523;
+ background:radial-gradient(circle at center,#75445f,#211523 80%);
  color:white;
 }
 
 .photoTitle{
  position:absolute;
- top:18px;
- z-index:5;
- color:white;
- text-shadow:0 2px 12px black;
+ top:12px;
+ z-index:10;
+ color:#ffe6f3;
+ text-shadow:0 2px 15px #ff8fc8;
+ letter-spacing:2px;
 }
 
 .photoViewport{
- position:relative;
+ position:absolute;
+ inset:0;
  width:100%;
  height:100%;
  overflow:hidden;
@@ -111,11 +111,14 @@ input{
 
 .photoSlide{
  position:absolute;
- inset:0;
+ top:65px;
+ bottom:105px;
+ left:12px;
+ right:12px;
  display:flex;
  align-items:center;
  justify-content:center;
- transform:translateY(110%);
+ transform:translateY(105%);
  opacity:0;
 }
 
@@ -123,24 +126,37 @@ input{
  width:100%;
  height:100%;
  object-fit:contain;
+ border:3px solid #ffd6ed;
+ border-radius:22px;
+ padding:5px;
+ background:linear-gradient(135deg,#fff4fa,#f5c9e5);
+ box-shadow:0 0 15px #ff9dcc,0 0 40px #d77ab9aa;
 }
 
 .photoSlide.show{
- animation:photoUp 5s linear forwards;
+ animation:photoUp 4.5s ease-in-out forwards;
 }
 
 @keyframes photoUp{
- 0%{transform:translateY(110%);opacity:0}
- 10%{opacity:1}
+ 0%{transform:translateY(105%);opacity:0}
+ 12%{opacity:1}
  85%{opacity:1}
- 100%{transform:translateY(-110%);opacity:0}
+ 100%{transform:translateY(-105%);opacity:0}
 }
 
 #photoNext{
  position:absolute;
- bottom:22px;
- z-index:10;
+ top:72%;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:20;
  display:none;
+ margin:0;
+ box-shadow:0 0 20px #ff9dcc;
+}
+
+#photoNext:active{
+ transform:translateX(-50%) scale(.96);
 }
 
 /* PAGE 3 VIDEOS */
@@ -501,6 +517,7 @@ let photoTimer=null;
 let photoCurrent='A';
 
 function startPhotos(){
+ clearTimeout(photoTimer);
  photoIndex=0;
  $('photoNext').style.display='none';
  $('photoA').className='photoSlide';
@@ -517,28 +534,33 @@ function playPhoto(){
 
  const current=$(photoCurrent==='A'?'photoA':'photoB');
  const next=$(photoCurrent==='A'?'photoB':'photoA');
+ const img=next.querySelector('img');
 
  next.className='photoSlide';
- next.querySelector('img').src=photos[photoIndex];
- next.querySelector('img').onload=()=>{
+
+ img.onload=()=>{
   current.className='photoSlide';
   next.className='photoSlide show';
+
   photoIndex++;
   photoCurrent=photoCurrent==='A'?'B':'A';
-  photoTimer=setTimeout(playPhoto,5000);
+
+  photoTimer=setTimeout(playPhoto,3900);
  };
 
- next.querySelector('img').onerror=()=>{
+ img.onerror=()=>{
   photoIndex++;
-  photoTimer=setTimeout(playPhoto,1000);
+  photoTimer=setTimeout(playPhoto,500);
  };
+
+ img.src=photos[photoIndex];
 }
 
 /* PAGE 3 VIDEOS */
 
 const videos=[
- '1.vd','2.vd','3.vd',
- '4.vd','5.vd','6.vd'
+ '1.mp4','2.mp4','3.mp4',
+ '4.mp4','5.mp4','6.mp4'
 ];
 
 const captions=[
@@ -739,4 +761,4 @@ function startPetals(){
 </script>
 
 </body>
-  </html>
+</html>
