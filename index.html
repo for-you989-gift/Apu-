@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanha's Little World ♡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;color:#75445f;
+ overflow:hidden;background:linear-gradient(135deg,#ffe0ed,#f8c9e5,#eadcff)
+}
+.page{
+ display:none;width:100%;height:100dvh;min-height:100vh;
+ position:relative;overflow:hidden;align-items:center;
+ justify-content:center;flex-direction:column;text-align:center;padding:20px
+}
+.page.active{display:flex}
+h1{font-size:29px}h2{font-size:24px}
+button{
+ border:0;border-radius:30px;padding:12px 28px;
+ background:linear-gradient(135deg,#ed83b4,#c78ce8);
+ color:white;font-size:16px;font-family:Georgia,serif;
+ box-shadow:0 5px 15px #b76b9b55;cursor:pointer;margin:10px;z-index:20
+}
+button:active{transform:scale(.96)}
+.small{font-size:14px;opacity:.8}
+.heart{font-size:90px;animation:heartbeat 1.3s infinite}
+@keyframes heartbeat{50%{transform:scale(1.18)}}
+.arrow{font-size:32px;animation:down 1s infinite}
+@keyframes down{50%{transform:translateY(12px)}}
+input{
+ padding:13px;border:1px solid #e7a4c7;border-radius:20px;
+ text-align:center;font-size:18px;width:190px;outline:none;
+ background:#fff9fd;color:#75445f
+}
+
+/* PAGE 2 */
+#photoPage{
+ padding:0;background:radial-gradient(circle at center,#75445f,#211523 80%);
+ color:white
+}
+.photoTitle{
+ position:absolute;top:12px;z-index:10;color:#ffe6f3;
+ text-shadow:0 2px 15px #ff8fc8;letter-spacing:2px
+}
+.photoViewport{position:absolute;inset:0;overflow:hidden}
+.photoSlide{
+ position:absolute;top:65px;bottom:105px;left:12px;right:12px;
+ display:flex;align-items:center;justify-content:center;
+ transform:translateY(105%);opacity:0
+}
+.photoSlide img{
+ width:100%;height:100%;object-fit:contain;border:3px solid #ffd6ed;
+ border-radius:22px;padding:5px;background:linear-gradient(135deg,#fff4fa,#f5c9e5);
+ box-shadow:0 0 15px #ff9dcc,0 0 40px #d77ab9aa
+}
+.photoSlide.show{animation:photoUp 4.5s ease-in-out forwards}
+@keyframes photoUp{
+ 0%{transform:translateY(105%);opacity:0}
+ 12%{opacity:1}85%{opacity:1}
+ 100%{transform:translateY(-105%);opacity:0}
+}
+#photoNext{
+ position:absolute;top:72%;left:50%;transform:translateX(-50%);
+ z-index:20;display:none;margin:0;box-shadow:0 0 20px #ff9dcc
+}
+#photoNext:active{transform:translateX(-50%) scale(.96)}
+
+/* PAGE 3 - ANIMATED DREAMS */
+#dreamPage{
+ padding:10px;background:#17152b;color:white
+}
+#dreamPage h2{
+ margin:3px 0 7px;color:#ffe4f4;
+ text-shadow:0 0 15px #ff9acb;z-index:10
+}
+.dreamCount{font-size:13px;color:#ffe4f4;margin-bottom:8px;z-index:10}
+.dreamStage{
+ width:min(94vw,560px);height:min(57vh,470px);min-height:290px;
+ position:relative;overflow:hidden;border:3px solid #ffe4f5;
+ border-radius:22px;box-shadow:0 0 18px #ff9ed2,0 0 45px #bd79d5;
+ perspective:1000px;isolation:isolate;animation:stageIn .9s ease both
+}
+@keyframes stageIn{
+ from{opacity:0;transform:scale(.88) rotateY(12deg)}
+ to{opacity:1;transform:scale(1) rotateY(0)}
+}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.scene.active{display:block}
+.dreamCaption{
+ max-width:500px;min-height:58px;line-height:1.8;
+ font-size:15px;margin:9px 0 2px;color:#fff0f8;
+ text-shadow:0 2px 8px #000
+}
+
+/* 1. BIKE ROAD */
+.s1{background:linear-gradient(#f7a7a4 0%,#f9c6a9 48%,#59435d 100%)}
+.sun{
+ position:absolute;width:75px;height:75px;border-radius:50%;
+ background:#ffe6a6;box-shadow:0 0 40px #ffe7a6;top:14%;left:65%;
+ animation:sunGlow 4s infinite alternate
+}
+@keyframes sunGlow{to{transform:scale(1.13);box-shadow:0 0 65px #fff0b5}}
+.mountain{
+ position:absolute;bottom:28%;width:0;height:0;
+ border-left:130px solid transparent;border-right:130px solid transparent;
+ border-bottom:180px solid #73566f
+}
+.m1{left:-40px}.m2{right:-60px;border-bottom-color:#8d6178;transform:scale(.85)}
+.road{
+ position:absolute;bottom:-8%;left:25%;width:50%;height:55%;
+ background:linear-gradient(90deg,#393747,#777080,#393747);
+ clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)
+}
+.roadLine{
+ position:absolute;left:49%;bottom:-5%;width:3px;height:50%;
+ background:repeating-linear-gradient(to bottom,#fff5d8 0 22px,transparent 22px 43px);
+ animation:roadMove .65s linear infinite
+}
+@keyframes roadMove{to{background-position:0 43px}}
+.tree{
+ position:absolute;bottom:23%;font-size:55px;
+ animation:treeMove 3s linear infinite
+}
+.tree.t1{left:5%}.tree.t2{right:4%;animation-delay:1s}
+@keyframes treeMove{to{transform:translateX(-35px) scale(1.12)}}
+.bike{
+ position:absolute;z-index:5;bottom:17%;left:50%;transform:translateX(-50%);
+ font-size:65px;filter:drop-shadow(0 8px 5px #241b30);
+ animation:bikeRide 2.5s ease-in-out infinite
+}
+.riders{
+ position:absolute;z-index:6;bottom:34%;left:50%;
+ transform:translateX(-50%);font-size:35px;white-space:nowrap;
+ animation:riderBounce .5s ease-in-out infinite alternate
+}
+@keyframes bikeRide{
+ 0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg)}
+ 50%{transform:translateX(-50%) translateY(-5px) rotate(1deg)}
+}
+@keyframes riderBounce{to{transform:translateX(-50%) translateY(-4px)}}
+
+/* 2. ROOM */
+.s2{background:linear-gradient(140deg,#332b50,#78536f 60%,#c18b8e)}
+.roomWall{
+ position:absolute;inset:0 0 27%;
+ background:linear-gradient(135deg,#6b526e,#b27b8d)
+}
+.roomFloor{
+ position:absolute;bottom:0;width:100%;height:28%;
+ background:linear-gradient(#a4777a,#60465c)
+}
+.window{
+ position:absolute;top:12%;left:10%;width:42%;height:42%;
+ border:8px solid #eac9d3;background:linear-gradient(#3d4268,#f3a7a5);
+ box-shadow:0 0 20px #ffb9d7
+}
+.window:before,.window:after{content:"";position:absolute;background:#eac9d3}
+.window:before{width:6px;height:100%;left:50%}
+.window:after{height:6px;width:100%;top:50%}
+.lamp{
+ position:absolute;right:12%;top:15%;font-size:60px;
+ animation:lampGlow 2s infinite alternate
+}
+@keyframes lampGlow{to{filter:drop-shadow(0 0 20px #ffe7a4)}}
+.sofa{
+ position:absolute;bottom:12%;left:22%;width:58%;height:24%;
+ background:#c77c9e;border-radius:25px 25px 12px 12px;
+ box-shadow:inset 0 -12px #915b7d
+}
+.person{
+ position:absolute;bottom:30%;font-size:47px;
+ animation:personMove 3s ease-in-out infinite alternate
+}
+.person.p1{left:35%}.person.p2{left:53%;animation-delay:1s}
+@keyframes personMove{to{transform:translateY(-7px)}}
+.roomPlant{position:absolute;bottom:13%;right:5%;font-size:42px}
+
+/* 3. MOON */
+.s3{background:linear-gradient(#090d2b,#25275c 60%,#654a83)}
+.bigMoon{
+ position:absolute;top:10%;left:50%;transform:translateX(-50%);
+ width:110px;height:110px;border-radius:50%;background:#fff4d1;
+ box-shadow:0 0 45px #fff0c0
+}
+.star{
+ position:absolute;color:#fff7d4;animation:twinkle 1.5s infinite alternate
+}
+@keyframes twinkle{to{opacity:.25;transform:scale(.6)}}
+.moonGround{
+ position:absolute;bottom:-20%;left:-10%;width:120%;height:43%;
+ border-radius:50% 50% 0 0;background:linear-gradient(#d7c2e7,#8c75ad);
+ box-shadow:0 -10px 35px #d7c2e7aa
+}
+.moonPeople{
+ position:absolute;bottom:20%;left:50%;transform:translateX(-50%);
+ font-size:48px;animation:moonSit 3s ease-in-out infinite alternate
+}
+@keyframes moonSit{to{transform:translateX(-50%) translateY(-8px)}}
+.earth{
+ position:absolute;right:10%;top:32%;font-size:48px;
+ animation:earthFloat 5s infinite ease-in-out
+}
+@keyframes earthFloat{50%{transform:translateY(-12px) rotate(8deg)}}
+
+/* 4. FLOWER GARDEN */
+.s4{background:linear-gradient(#8bc4e5,#f8c2d1 65%,#4e8264)}
+.gardenSun{
+ position:absolute;top:12%;right:15%;width:65px;height:65px;
+ border-radius:50%;background:#fff0b6;box-shadow:0 0 40px #fff0b6
+}
+.gardenHill{
+ position:absolute;bottom:0;width:120%;height:42%;left:-10%;
+ border-radius:50% 50% 0 0;background:linear-gradient(#6d9a73,#315d55)
+}
+.flower{
+ position:absolute;bottom:12%;font-size:35px;
+ animation:flowerSway 2s ease-in-out infinite alternate
+}
+@keyframes flowerSway{to{transform:rotate(12deg) translateY(-5px)}}
+.f1{left:8%}.f2{left:30%;animation-delay:.5s}
+.f3{right:28%;animation-delay:1s}.f4{right:5%;animation-delay:.3s}
+.gardenCouple{
+ position:absolute;bottom:20%;left:50%;transform:translateX(-50%);
+ font-size:52px;animation:personMove 3s infinite alternate
+}
+.petalDream{
+ position:absolute;top:-30px;font-size:20px;
+ animation:petalFall 5s linear infinite
+}
+@keyframes petalFall{
+ to{transform:translateY(500px) translateX(70px) rotate(400deg);opacity:0}
+}
+
+/* 5. SUNSET */
+.s5{background:linear-gradient(#f5a6a1,#f6c5a2 55%,#7d617c)}
+.sunsetSun{
+ position:absolute;top:23%;left:50%;transform:translateX(-50%);
+ width:100px;height:100px;border-radius:50%;background:#ffe3a4;
+ box-shadow:0 0 45px #ffe4a6;animation:sunsetPulse 4s infinite alternate
+}
+@keyframes sunsetPulse{to{transform:translateX(-50%) scale(1.12)}}
+.hillBack{
+ position:absolute;bottom:0;left:-20%;width:140%;height:48%;
+ background:#79566e;border-radius:50% 50% 0 0
+}
+.hillFront{
+ position:absolute;bottom:-18%;right:-25%;width:140%;height:50%;
+ background:#493e5d;border-radius:50% 50% 0 0
+}
+.sunsetCouple{
+ position:absolute;bottom:22%;left:50%;transform:translateX(-50%);
+ font-size:50px;animation:personMove 3s infinite alternate
+}
+
+/* 6. STAR NIGHT */
+.s6{background:radial-gradient(ellipse at 50% 20%,#404a86,#11152f 75%)}
+.nightMoon{
+ position:absolute;top:12%;right:15%;font-size:85px;
+ filter:drop-shadow(0 0 20px #fff4d0);animation:moonFloat 4s infinite alternate
+}
+@keyframes moonFloat{to{transform:translateY(-10px)}}
+.nightStars{
+ position:absolute;color:#fff5c8;font-size:20px;
+ animation:twinkle 1.5s infinite alternate
+}
+.nightGround{
+ position:absolute;bottom:-20%;left:-10%;width:120%;height:35%;
+ border-radius:50% 50% 0 0;background:linear-gradient(#34456b,#182b48)
+}
+.nightCouple{
+ position:absolute;bottom:13%;left:50%;transform:translateX(-50%);
+ font-size:48px;animation:personMove 3s infinite alternate
+}
+.shootingStar{
+ position:absolute;top:22%;left:-20%;width:75px;height:2px;
+ background:linear-gradient(90deg,transparent,#fff);transform:rotate(-25deg);
+ animation:shoot 4s linear infinite
+}
+@keyframes shoot{
+ 0%{left:-20%;top:20%;opacity:0}
+ 10%{opacity:1}
+ 40%{left:110%;top:48%;opacity:0}
+ 100%{left:110%;opacity:0}
+}
+
+/* PAGE 4 DIARY */
+#diaryPage{background:linear-gradient(135deg,#f9d8e8,#e9d8f7)}
+.book{
+ position:relative;width:min(88vw,390px);height:min(65vh,530px);
+ min-height:390px;perspective:1600px
+}
+.bookBase{
+ position:absolute;inset:0;border-radius:8px 18px 18px 8px;
+ background:linear-gradient(90deg,#78455e,#b97891 8%,#f9e6d8 10%,#fff5e9 100%);
+ box-shadow:0 15px 35px #75445f55
+}
+.paper{
+ position:absolute;inset:7px 8px 7px 16px;border-radius:3px 12px 12px 3px;
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e8d6df 32px),#fffaf2;
+ box-shadow:inset 5px 0 12px #b58c9a22;padding:28px 22px;
+ text-align:left;overflow:hidden;transform-origin:left center;
+ transform-style:preserve-3d;backface-visibility:hidden;z-index:3
+}
+.paper h3{
+ text-align:center;color:#bd7198;font-size:22px;margin:15px 0 25px
+}
+.paper p{font-size:16px;line-height:2;color:#765568;white-space:pre-wrap}
+.paper:after{
+ content:"♡";position:absolute;bottom:15px;right:22px;
+ font-size:25px;color:#d995b4
+}
+.paper.flipping{animation:realFlip 1.35s ease-in-out forwards}
+@keyframes realFlip{
+ 0%{transform:rotateY(0deg)}
+ 40%{box-shadow:0 10px 25px #75445f55}
+ 100%{transform:rotateY(-180deg)}
+}
+.underPaper{
+ position:absolute;inset:7px 8px 7px 16px;border-radius:3px 12px 12px 3px;
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e8d6df 32px),#fffaf2;
+ z-index:2;padding:28px 22px;text-align:left;
+ box-shadow:inset 5px 0 12px #b58c9a22
+}
+.bookCover{
+ position:absolute;inset:0;z-index:8;transform-origin:left center;
+ transform-style:preserve-3d;transition:transform 1.4s ease;
+ border-radius:5px 18px 18px 5px;
+ background:linear-gradient(135deg,#a95c83,#e9a9c9,#b879a7);
+ box-shadow:0 12px 30px #75445f66;display:flex;
+ align-items:center;justify-content:center;flex-direction:column;
+ color:white;backface-visibility:hidden
+}
+.bookCover.open{transform:rotateY(-155deg)}
+.coverText{
+ border:2px solid #ffe4ef;padding:30px 18px;margin:15px;
+ width:80%;border-radius:8px
+}
+.coverText h2{font-size:24px}.coverText p{font-size:14px}
+#diaryContinue{display:none}
+
+/* PAGE 5 */
+.scrapFrame{
+ width:min(84vw,350px);height:min(58vh,440px);background:white;
+ padding:12px;border-radius:12px;box-shadow:0 12px 30px #75445f55;
+ display:flex;align-items:center;justify-content:center
+}
+.scrapFrame img{width:100%;height:100%;object-fit:contain}
+.scrapCaption{margin:18px;font-size:18px}
+
+/* PAGE 6 */
+.finalTitle{font-size:32px;color:#a84e83;text-shadow:0 3px 15px white}
+.finalText{font-size:18px;line-height:1.8}
+.petal{
+ position:absolute;top:-30px;font-size:22px;
+ animation:fall linear infinite;pointer-events:none
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+.butterfly{
+ position:absolute;font-size:28px;
+ animation:fly 5s ease-in-out infinite alternate
+}
+@keyframes fly{to{transform:translate(40px,-30px) rotate(15deg)}}
+
+@media(max-height:650px){
+ .book{height:60vh;min-height:330px}
+ .paper{padding:18px}
+ .paper p{font-size:14px;line-height:1.7}
+ .dreamStage{height:52vh;min-height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+ <source src="1.music">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="page active" id="lockPage">
+ <div class="heart">💗</div>
+ <h1>Tanha's Little World ♡</h1>
+ <p>Enter Your Birthday Date</p>
+ <input id="password" type="tel" inputmode="numeric" placeholder="••••" autocomplete="off">
+ <br>
+ <button onclick="unlock()">Open My Little World ♡</button>
+ <p id="error" class="small"></p>
+ <div class="arrow">↓</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="photoPage">
+ <h2 class="photoTitle">Little Memories ♡</h2>
+ <div class="photoViewport">
+  <div class="photoSlide" id="photoA"><img></div>
+  <div class="photoSlide" id="photoB"><img></div>
+ </div>
+ <button id="photoNext" onclick="startDreams()">Next ♡</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="dreamPage">
+ <h2>Our Little Dreams ♡</h2>
+ <div class="dreamCount" id="dreamCount">1 Dream</div>
+
+ <div class="dreamStage" id="dreamStage">
+
+  <div class="scene s1 active" id="scene0">
+   <div class="sun"></div>
+   <div class="mountain m1"></div>
+   <div class="mountain m2"></div>
+   <div class="tree t1">🌳</div>
+   <div class="tree t2">🌲</div>
+   <div class="road"></div>
+   <div class="roadLine"></div>
+   <div class="riders">🧑🏻‍🦰 🧑🏻‍🦱</div>
+   <div class="bike">🏍️</div>
+  </div>
+
+  <div class="scene s2" id="scene1">
+   <div class="roomWall"></div>
+   <div class="window"></div>
+   <div class="lamp">💡</div>
+   <div class="roomFloor"></div>
+   <div class="sofa"></div>
+   <div class="person p1">🧑🏻</div>
+   <div class="person p2">🧑🏻</div>
+   <div class="roomPlant">🪴</div>
+  </div>
+
+  <div class="scene s3" id="scene2">
+   <div class="bigMoon"></div>
+   <div class="earth">🌍</div>
+   <div class="star" style="top:15%;left:15%">✦</div>
+   <div class="star" style="top:30%;left:75%">✧</div>
+   <div class="star" style="top:48%;left:22%">✦</div>
+   <div class="star" style="top:60%;right:15%">✧</div>
+   <div class="star" style="top:12%;right:35%">✦</div>
+   <div class="moonGround"></div>
+   <div class="moonPeople">🧑🏻 🧑🏻</div>
+  </div>
+
+  <div class="scene s4" id="scene3">
+   <div class="gardenSun"></div>
+   <div class="gardenHill"></div>
+   <div class="flower f1">🌷</div>
+   <div class="flower f2">🌸</div>
+   <div class="flower f3">🌼</div>
+   <div class="flower f4">🌺</div>
+   <div class="gardenCouple">🧑🏻 🧑🏻</div>
+   <div class="petalDream" style="left:15%">🌸</div>
+   <div class="petalDream" style="left:60%;animation-delay:2s">🌺</div>
+   <div class="petalDream" style="left:85%;animation-delay:1s">🌷</div>
+  </div>
+
+  <div class="scene s5" id="scene4">
+   <div class="sunsetSun"></div>
+   <div class="hillBack"></div>
+   <div class="hillFront"></div>
+   <div class="sunsetCouple">🧑🏻 🧑🏻</div>
+  </div>
+
+  <div class="scene s6" id="scene5">
+   <div class="nightMoon">🌙</div>
+   <div class="nightStars" style="top:15%;left:15%">✦</div>
+   <div class="nightStars" style="top:35%;left:35%">✧</div>
+   <div class="nightStars" style="top:25%;right:25%">✦</div>
+   <div class="nightStars" style="top:55%;right:15%">✧</div>
+   <div class="nightStars" style="top:65%;left:12%">✦</div>
+   <div class="shootingStar"></div>
+   <div class="nightGround"></div>
+   <div class="nightCouple">🧑🏻 🧑🏻</div>
+  </div>
+
+ </div>
+
+ <div class="dreamCaption" id="dreamCaption"></div>
+ <button id="dreamNext" onclick="nextDream()">Next Dream ♡</button>
+</section>
+
+<!-- PAGE 4 DIARY -->
+<section class="page" id="diaryPage">
+ <h2>A Little Diary ♡</h2>
+ <div class="book">
+  <div class="bookBase"></div>
+  <div class="underPaper" id="underPaper"></div>
+  <div class="paper" id="diaryPaper">
+   <h3 id="diaryHeading"></h3>
+   <p id="diaryText"></p>
+  </div>
+  <div class="bookCover" id="bookCover">
+   <div class="coverText">
+    <div style="font-size:38px">🌸</div>
+    <h2>Little Memories</h2>
+    <p>A little book for Tanha ♡</p>
+    <div style="font-size:30px">♡</div>
+   </div>
+  </div>
+ </div>
+ <p class="small" id="diaryStatus">Opening a little story...</p>
+ <button id="diaryContinue" onclick="showPage('scrapPage')">Continue ♡</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="scrapPage">
+ <h2>Little Scrapbook ♡</h2>
+ <div class="scrapFrame">
+  <img id="scrapImage" src="1.abi" alt="Memory">
+ </div>
+ <div class="scrapCaption" id="scrapCaption">
+  A little memory, kept with care ♡
+ </div>
+ <button onclick="nextScrap()">Next ♡</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="finalPage">
+ <div class="butterfly" style="top:15%;left:12%">🦋</div>
+ <div class="butterfly" style="top:65%;right:12%;animation-delay:1s">🦋</div>
+ <div style="font-size:60px">🌸</div>
+ <h1 class="finalTitle">FOR YOU, TANHA ♡</h1>
+ <p class="finalText">
+  A little world,<br>
+  made with love,<br>
+  just for you.
+ </p>
+ <div style="font-size:55px">💗</div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+}
+
+/* PAGE 1 */
+function unlock(){
+ if($('password').value!=='2009'){
+  $('error').textContent='Try again ♡';
+  return;
+ }
+ $('music').play().catch(()=>{});
+ showPage('photoPage');
+ startPhotos();
+}
+
+/* PAGE 2 */
+const photos=['1.pici','2.pici','3.pici','4.pici','5.pici','6.pici'];
+let photoIndex=0,photoTimer=null,photoCurrent='A';
+
+function startPhotos(){
+ clearTimeout(photoTimer);
+ photoIndex=0;
+ $('photoNext').style.display='none';
+ $('photoA').className='photoSlide';
+ $('photoB').className='photoSlide';
+ photoCurrent='A';
+ playPhoto();
+}
+
+function playPhoto(){
+ if(photoIndex>=photos.length){
+  $('photoNext').style.display='block';
+  return;
+ }
+ const current=$(photoCurrent==='A'?'photoA':'photoB');
+ const next=$(photoCurrent==='A'?'photoB':'photoA');
+ const img=next.querySelector('img');
+ next.className='photoSlide';
+ img.onload=()=>{
+  current.className='photoSlide';
+  next.className='photoSlide show';
+  photoIndex++;
+  photoCurrent=photoCurrent==='A'?'B':'A';
+  photoTimer=setTimeout(playPhoto,3900);
+ };
+ img.onerror=()=>{
+  photoIndex++;
+  photoTimer=setTimeout(playPhoto,500);
+ };
+ img.src=photos[photoIndex];
+}
+
+/* PAGE 3 - NO VIDEO FILES */
+const captions=[
+ 'ইচ্ছে ছিল প্রতিদিন বিকেলে তোমাকে নিয়ে ঘুরতে বের হবো।',
+ 'একসাথে কত সুন্দর সুন্দর জায়গা ঘুরে দেখার স্বপ্ন ছিল।',
+ 'কোনো এক রাতে পাশাপাশি বসে চাঁদের আলোয় আকাশ দেখার স্বপ্ন ছিল।',
+ 'ফুলের বাগানে সুন্দর কিছু মুহূর্ত কাটানোর ইচ্ছে ছিল।',
+ 'কোনো এক সন্ধ্যায় পাশাপাশি বসে সূর্যাস্ত দেখার স্বপ্ন ছিল।',
+ 'হয়তো সব স্বপ্ন পূরণ হয় না, তবুও কিছু স্বপ্ন খুব সুন্দর থাকে।'
+];
+
+let dreamIndex=0;
+
+function startDreams(){
+ dreamIndex=0;
+ showPage('dreamPage');
+ loadDream();
+}
+
+function loadDream(){
+ document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+ $('scene'+dreamIndex).classList.add('active');
+ $('dreamCount').textContent=(dreamIndex+1)+' / 6 Dreams';
+ $('dreamCaption').textContent=captions[dreamIndex];
+ $('dreamNext').textContent=dreamIndex===5?'Open Diary ♡':'Next Dream ♡';
+
+ const stage=$('dreamStage');
+ stage.style.animation='none';
+ void stage.offsetWidth;
+ stage.style.animation='stageIn .9s ease both';
+}
+
+function nextDream(){
+ dreamIndex++;
+ if(dreamIndex>=6){
+  startDiary();
+  return;
+ }
+ loadDream();
+}
+
+/* PAGE 4 DIARY */
+const diary=[
+ {title:'A Small Beginning',text:'কিছু গল্প খুব নীরবে শুরু হয়। কোনো আয়োজন থাকে না, কোনো বড় কথাও থাকে না। তবুও ছোট্ট কিছু মুহূর্ত একসময় মনে জায়গা করে নেয়। ♡'},
+ {title:'Little Things',text:'ছোট ছোট কিছু স্মৃতি কখনো কখনো অনেক বড় হয়ে থাকে। একটি হাসি, একটি কথা, কিংবা হঠাৎ মনে পড়ে যাওয়া কোনো বিকেল। 🌸'},
+ {title:'A Quiet Page',text:'সব কথা মুখে বলা যায় না। কিছু কথা থেকে যায় মনের পাতায়, কিছু অনুভূতি থেকে যায় নীরবতার ভেতর। ✨'},
+ {title:'Beautiful Moments',text:'জীবনের সুন্দর মুহূর্তগুলো সবসময় নিখুঁত হয় না। কখনো হাসি, কখনো অভিমান—সব মিলিয়েই স্মৃতিরা সুন্দর হয়। 🦋'},
+ {title:'A Wish',text:'তোমার প্রতিটি দিন সুন্দর হোক। নতুন নতুন স্বপ্ন, শান্তি আর আনন্দে ভরে উঠুক তোমার ছোট্ট পৃথিবী। 💗'},
+ {title:'For You',text:'এই ছোট্ট ডায়েরির প্রতিটি পাতা তোমার জন্য। হয়তো খুব সাধারণ কিছু কথা, তবুও যত্ন করে সাজানো একটি ছোট্ট উপহার। ♡'}
+];
+
+let diaryIndex=0,typingTimer=null;
+
+function startDiary(){
+ showPage('diaryPage');
+ diaryIndex=0;
+ $('diaryContinue').style.display='none';
+ $('bookCover').classList.remove('open');
+ $('diaryPaper').classList.remove('flipping');
+ $('diaryPaper').style.transform='';
+ $('diaryStatus').textContent='Opening a little story...';
+ setTimeout(()=>{
+  $('bookCover').classList.add('open');
+  setTimeout(showDiaryPage,1100);
+ },400);
+}
+
+function showDiaryPage(){
+ const item=diary[diaryIndex];
+ $('diaryHeading').textContent=item.title;
+ $('diaryText').textContent='';
+ $('diaryStatus').textContent='Page '+(diaryIndex+1)+' of 6';
+ let i=0;
+ clearInterval(typingTimer);
+ typingTimer=setInterval(()=>{
+  $('diaryText').textContent+=item.text.charAt(i);
+  i++;
+  if(i>=item.text.length){
+   clearInterval(typingTimer);
+   setTimeout(flipDiaryPage,1800);
+  }
+ },55);
+}
+
+function flipDiaryPage(){
+ if(diaryIndex>=diary.length-1){
+  $('diaryStatus').textContent='The End ♡';
+  $('diaryContinue').style.display='inline-block';
+  return;
+ }
+ const paper=$('diaryPaper');
+ paper.classList.add('flipping');
+ setTimeout(()=>{
+  diaryIndex++;
+  paper.classList.remove('flipping');
+  paper.style.transition='none';
+  paper.style.transform='rotateY(0deg)';
+  $('diaryHeading').textContent='';
+  $('diaryText').textContent='';
+  void paper.offsetWidth;
+  paper.style.transition='';
+  showDiaryPage();
+ },1400);
+}
+
+/* PAGE 5 SCRAPBOOK */
+const scrap=[
+ {src:'1.abi',caption:'A little memory, kept with care ♡'},
+ {src:'2.tanu',caption:'Some moments stay special 🌸'}
+];
+let scrapIndex=0;
+
+function nextScrap(){
+ scrapIndex++;
+ if(scrapIndex>=scrap.length){
+  showPage('finalPage');
+  startPetals();
+  return;
+ }
+ $('scrapImage').src=scrap[scrapIndex].src;
+ $('scrapCaption').textContent=scrap[scrapIndex].caption;
+}
+
+/* PAGE 6 FLOWERS */
+let petalsStarted=false;
+
+function startPetals(){
+ if(petalsStarted)return;
+ petalsStarted=true;
+ setInterval(()=>{
+  const petal=document.createElement('div');
+  petal.className='petal';
+  const flowers=['🌸','🌷','💗','🌺','✨'];
+  petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  petal.style.left=Math.random()*100+'%';
+  petal.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),11000);
+ },450);
+}
+</script>
+
+</body>
+</html>
