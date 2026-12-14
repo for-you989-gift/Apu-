@@ -30,7 +30,6 @@ body{
  text-align:center;
  padding:20px;
 }
-
 .page.active{display:flex}
 
 h1{font-size:29px}
@@ -48,7 +47,6 @@ button{
  cursor:pointer;
  margin:10px;
 }
-
 button:active{transform:scale(.96)}
 
 .small{font-size:14px;opacity:.8}
@@ -56,21 +54,14 @@ button:active{transform:scale(.96)}
 .heart{
  font-size:90px;
  animation:heartbeat 1.3s infinite;
- cursor:pointer;
 }
-
-@keyframes heartbeat{
- 50%{transform:scale(1.18)}
-}
+@keyframes heartbeat{50%{transform:scale(1.18)}}
 
 .arrow{
  font-size:32px;
  animation:down 1s infinite;
 }
-
-@keyframes down{
- 50%{transform:translateY(12px)}
-}
+@keyframes down{50%{transform:translateY(12px)}}
 
 input{
  padding:13px;
@@ -84,7 +75,7 @@ input{
  color:#75445f;
 }
 
-/* PAGE 2 PHOTOS */
+/* PAGE 2 */
 
 #photoPage{
  padding:0;
@@ -104,8 +95,6 @@ input{
 .photoViewport{
  position:absolute;
  inset:0;
- width:100%;
- height:100%;
  overflow:hidden;
 }
 
@@ -154,12 +143,15 @@ input{
  margin:0;
  box-shadow:0 0 20px #ff9dcc;
 }
-
 #photoNext:active{
  transform:translateX(-50%) scale(.96);
 }
 
-/* PAGE 3 VIDEOS */
+/* PAGE 3 - 3D VIDEO */
+
+#dreamPage{
+ perspective:1200px;
+}
 
 .videoBox{
  width:min(92vw,600px);
@@ -171,7 +163,9 @@ input{
  border:5px solid white;
  border-radius:18px;
  overflow:hidden;
- box-shadow:0 8px 30px #9e5b8c55;
+ box-shadow:0 8px 30px #9e5b8c55,
+            0 0 25px #e98acb88;
+ perspective:1200px;
 }
 
 .videoBox video{
@@ -179,6 +173,27 @@ input{
  height:100%;
  object-fit:contain;
  background:#201723;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+}
+
+.videoBox video.flipIn{
+ animation:videoFlip 1s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes videoFlip{
+ 0%{
+  transform:rotateY(85deg) scale(.82);
+  opacity:0;
+ }
+ 55%{
+  transform:rotateY(-12deg) scale(1.03);
+  opacity:1;
+ }
+ 100%{
+  transform:rotateY(0deg) scale(1);
+  opacity:1;
+ }
 }
 
 .dreamCaption{
@@ -220,14 +235,7 @@ input{
  position:absolute;
  inset:7px 8px 7px 16px;
  border-radius:3px 12px 12px 3px;
- background:
- repeating-linear-gradient(
- to bottom,
- transparent 0,
- transparent 31px,
- #e8d6df 32px
- ),
- #fffaf2;
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e8d6df 32px),#fffaf2;
  box-shadow:inset 5px 0 12px #b58c9a22;
  padding:28px 22px;
  text-align:left;
@@ -275,14 +283,7 @@ input{
  position:absolute;
  inset:7px 8px 7px 16px;
  border-radius:3px 12px 12px 3px;
- background:
- repeating-linear-gradient(
- to bottom,
- transparent 0,
- transparent 31px,
- #e8d6df 32px
- ),
- #fffaf2;
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e8d6df 32px),#fffaf2;
  z-index:2;
  padding:28px 22px;
  text-align:left;
@@ -307,9 +308,7 @@ input{
  backface-visibility:hidden;
 }
 
-.bookCover.open{
- transform:rotateY(-155deg);
-}
+.bookCover.open{transform:rotateY(-155deg)}
 
 .coverText{
  border:2px solid #ffe4ef;
@@ -324,7 +323,7 @@ input{
 
 #diaryContinue{display:none}
 
-/* PAGE 5 SCRAPBOOK */
+/* PAGE 5 */
 
 .scrapFrame{
  width:min(84vw,350px);
@@ -425,9 +424,11 @@ input{
 <section class="page" id="dreamPage">
  <h2>Our Little Dreams ♡</h2>
  <div class="dreamCount" id="dreamCount">1 Dream</div>
+
  <div class="videoBox">
   <video id="dreamVideo" muted playsinline webkit-playsinline preload="auto"></video>
  </div>
+
  <div class="dreamCaption" id="dreamCaption"></div>
  <button onclick="nextDream()">Next Dream ♡</button>
 </section>
@@ -439,6 +440,7 @@ input{
  <div class="book">
   <div class="bookBase"></div>
   <div class="underPaper" id="underPaper"></div>
+
   <div class="paper" id="diaryPaper">
    <h3 id="diaryHeading"></h3>
    <p id="diaryText"></p>
@@ -505,7 +507,7 @@ function unlock(){
  startPhotos();
 }
 
-/* PAGE 2 PHOTOS */
+/* PAGE 2 */
 
 const photos=[
  '1.pici','2.pici','3.pici',
@@ -556,7 +558,7 @@ function playPhoto(){
  img.src=photos[photoIndex];
 }
 
-/* PAGE 3 VIDEOS - FIXED */
+/* PAGE 3 - 3D VIDEOS */
 
 const videos=[
  '1.mp4','2.mp4','3.mp4',
@@ -599,7 +601,6 @@ function loadDream(){
  video.pause();
  video.onended=null;
  video.onerror=null;
- video.oncanplay=null;
  video.onplaying=null;
 
  video.removeAttribute('src');
@@ -612,13 +613,17 @@ function loadDream(){
  $('dreamCount').textContent=(dreamIndex+1)+' Dream';
  $('dreamCaption').textContent=captions[dreamIndex];
 
+ /* 3D animation */
+ video.classList.remove('flipIn');
+ void video.offsetWidth;
+ video.classList.add('flipIn');
+
  video.onplaying=()=>{
   if(dreamStarted || dreamBusy)return;
 
   dreamStarted=true;
 
   clearTimeout(dreamTimer);
-
   dreamTimer=setTimeout(()=>{
    nextDream();
   },15000);
@@ -631,28 +636,20 @@ function loadDream(){
  video.onerror=()=>{
   clearTimeout(dreamTimer);
   $('dreamCaption').textContent=
-   captions[dreamIndex]+' (Video load failed)';
+   captions[dreamIndex]+' (Video load failed. Check file name.)';
  };
 
- video.oncanplay=()=>{
-  if(dreamStarted || dreamBusy)return;
-
-  const playPromise=video.play();
-
-  if(playPromise!==undefined){
-   playPromise.catch(()=>{
-    $('dreamCaption').textContent=
-     captions[dreamIndex]+' — Tap Next Dream to continue.';
-   });
-  }
- };
-
+ /* Start playback */
  video.src=videos[dreamIndex];
  video.load();
 
- // কিছু ফোনে canplay event দেরিতে আসতে পারে
- if(video.readyState>=3){
-  video.oncanplay();
+ const playPromise=video.play();
+
+ if(playPromise!==undefined){
+  playPromise.catch(()=>{
+   $('dreamCaption').textContent=
+    captions[dreamIndex]+' — Play button চাপ দিয়ে আবার চেষ্টা করো।';
+  });
  }
 }
 
@@ -666,7 +663,6 @@ function nextDream(){
  const video=$('dreamVideo');
 
  video.onplaying=null;
- video.oncanplay=null;
  video.onended=null;
  video.onerror=null;
 
@@ -723,9 +719,7 @@ function startDiary(){
 
  setTimeout(()=>{
   $('bookCover').classList.add('open');
-  setTimeout(()=>{
-   showDiaryPage();
-  },1100);
+  setTimeout(showDiaryPage,1100);
  },400);
 }
 
@@ -814,6 +808,7 @@ function startPetals(){
  setInterval(()=>{
   const petal=document.createElement('div');
   petal.className='petal';
+
   const flowers=['🌸','🌷','💗','🌺','✨'];
 
   petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
